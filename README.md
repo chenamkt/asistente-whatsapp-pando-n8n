@@ -1,6 +1,6 @@
 # Asistente de WhatsApp de PANDO · Agente autónomo con RAG en n8n
 
-**Proyecto final · Automatización con IA (n8n) · Coderhouse**
+**Proyecto final · Automatización con IA (n8n) · Coderhouse**<br>
 **Alumno:** Cristian Chena · Noviembre 2026
 
 Asistente que atiende a los leads que llegan desde las campañas de Google Ads de PANDO, mi agencia de marketing digital. Responde dudas con la información oficial de la agencia (RAG sobre Supabase), califica al lead, le toma los datos para una reunión de diagnóstico y **decide** qué hacer con cada conversación: responder, agendar o derivar a una persona. Los leads y las derivaciones quedan en Google Sheets y el equipo recibe un mail.
@@ -79,7 +79,7 @@ Las respuestas dependen de información propia de PANDO (servicios, forma de tra
 ## 2. Arquitectura del workflow
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph S1[1 · Ingesta]
     A[Manual o cada lunes 8 h] --> B[Google Sheets: Base de conocimiento]
     B -- error --> E1[Registrar en Errores + mail]
@@ -285,7 +285,7 @@ Usuario: "Quiero hablar con una persona."
 
 ## 8. Pruebas y capturas
 
-Todas las pruebas son ejecuciones reales del 26/11/2026, con datos ficticios.
+Todas las pruebas son ejecuciones reales del 26/11/2026, con datos ficticios. Las capturas de *consulta general* y *límite de precios* son de la primera versión, que todavía tenía el nodo *Formato de salida* (Structured Output Parser). Las de agendamiento, derivación y producción son de la versión final, con modo JSON (ver sección 6).
 
 | Prueba | Mensaje | Acción del agente | Resultado |
 |---|---|---|---|
